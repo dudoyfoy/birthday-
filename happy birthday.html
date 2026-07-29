@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff8ec7,#ffd6e8);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+}
+
+.card{
+width:90%;
+max-width:450px;
+background:white;
+padding:25px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+
+input{
+width:100%;
+padding:15px;
+margin:15px 0;
+font-size:18px;
+border-radius:10px;
+border:2px solid pink;
+outline:none;
+}
+
+button{
+padding:12px 25px;
+border:none;
+background:#ff4d88;
+color:white;
+font-size:18px;
+border-radius:10px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+background:#ff2f75;
+}
+
+.hidden{
+display:none;
+}
+
+h1{
+color:#ff2f75;
+margin-bottom:20px;
+}
+
+h2{
+color:#ff2f75;
+margin-bottom:15px;
+}
+
+.cake{
+font-size:120px;
+cursor:pointer;
+transition:.3s;
+}
+
+.cake:hover{
+transform:scale(1.1);
+}
+
+.photos{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:15px;
+margin-top:20px;
+}
+
+.photos img{
+width:160px;
+height:160px;
+object-fit:cover;
+border-radius:20px;
+border:5px solid pink;
+box-shadow:0 5px 15px rgba(0,0,0,.2);
+transition:.3s;
+}
+
+.photos img:hover{
+transform:scale(1.05);
+}
+
+.tap{
+margin-top:20px;
+font-size:20px;
+color:#ff2f75;
+cursor:pointer;
+font-weight:bold;
+}
+
+.message{
+font-size:20px;
+line-height:1.8;
+color:#444;
+}
+
+.confetti{
+position:absolute;
+width:10px;
+height:10px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-100vh) rotate(0deg);
+}
+100%{
+transform:translateY(100vh) rotate(720deg);
+}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Password Page -->
+
+<div class="card" id="login">
+
+<h2>🔒 Enter Password</h2>
+
+<input type="password" id="pass" placeholder="Password">
+
+<button onclick="check()">Open</button>
+
+</div>
+
+<!-- Cake Page -->
+
+<div class="card hidden" id="cakePage">
+
+<h1>🎉 Happy Birthday 🎉</h1>
+
+<h2>meri babu ko pyari babu ko 😘😘 ❤️</h2>
+
+<div class="cake" onclick="showPhotos()">🎂</div>
+
+<p>Click the Cake 🎂</p>
+
+</div>
+
+<!-- Photo Page -->
+
+<div class="card hidden" id="photoPage">
+
+<h2>✨ Beautiful Memories ✨</h2>
+
+<div class="photos">
+
+<img src="https://cdn.corenexis.com/f/7QeIZbYVkcy.jpg" alt="Photo 1">
+
+<img src="https://cdn.corenexis.com/f/a7bnVCqYuU0.jpg" alt="Photo 2">
+
+</div>
+
+<div class="tap" onclick="showMessage()">
+
+👉 Tap to Continue
+
+</div>
+
+</div>
+
+<!-- Message Page -->
+
+<div class="card hidden" id="messagePage">
+
+<h2>💖 Birthday Message 💖</h2>
+
+<div class="message">
+
+duniya main bhout khubsurat cheez ha dekhne ko par meri najar main tum or tumhare liye main sab kuch kar sakta hun tum hukum karo or naraj hoti ho tum to mannuga main, or chatha hun khana tum bano khaunga main or bartan tum dhao panni dunga main jhadu tum laggao kachhra uthaunga main kapde tum dho sukhunga main or gussa tum karo momo khaunga main  😂😂
+<br><br>
+
+Bhagwan tumhe is saal dher saari khushiyan de,
+achhi sehat de aur har sapna poora ho. 🎂🎉🌸
+
+<br><br>
+
+✨ Happy Birthday! Stay Blessed. ✨
+
+</div>
+
+</div>
+
+<script>
+
+function check(){
+
+if(document.getElementById("pass").value=="1432"){
+
+document.getElementById("login").classList.add("hidden");
+
+document.getElementById("cakePage").classList.remove("hidden");
+
+confetti();
+
+}else{
+
+alert("❌ Wrong Password");
+
+}
+
+}
+
+function showPhotos(){
+
+document.getElementById("cakePage").classList.add("hidden");
+
+document.getElementById("photoPage").classList.remove("hidden");
+
+}
+
+function showMessage(){
+
+document.getElementById("photoPage").classList.add("hidden");
+
+document.getElementById("messagePage").classList.remove("hidden");
+
+}
+
+function confetti(){
+
+for(let i=0;i<120;i++){
+
+let c=document.createElement("div");
+
+c.className="confetti";
+
+c.style.left=Math.random()*100+"vw";
+
+c.style.top="-20px";
+
+c.style.width=Math.random()*8+6+"px";
+
+c.style.height=c.style.width;
+
+c.style.borderRadius="50%";
+
+c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+
+c.style.animationDuration=(Math.random()*3+2)+"s";
+
+document.body.appendChild(c);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
